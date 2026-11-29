@@ -1,0 +1,146 @@
+.menubody {
+  --menu-width: min(563px, 46.9167vh, 50vw);
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  position: relative;
+  text-align: left;
+  font-size: 64px;
+  color: #000;
+  font-family: Inter, sans-serif;
+  overflow: hidden;
+}
+
+.dashboardArea {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--menu-width);
+}
+
+.menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--menu-width);
+  height: 100%;
+  container-type: inline-size;
+}
+
+.footer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #5b8e5b;
+  width: 100%;
+  height: 100%;
+}
+
+.aeroTree {
+  position: absolute;
+  top: 5.67%;
+  left: 10.3%;
+  font-size: 11.3677cqw;
+  font-weight: 600;
+  display: inline-block;
+  width: 79%;
+  height: 12.75%;
+}
+
+.helloAdmin {
+  position: absolute;
+  top: 11.33%;
+  left: 10.3%;
+  font-size: 6.1048cqw;
+  display: inline-block;
+  font-weight: 300;
+  width: 53.3%;
+  height: 6.33%;
+}
+
+.menuitems {
+  position: absolute;
+  top: 20.67%;
+  left: 5.15%;
+  border-radius: 20px;
+  background-color: #fff;
+  width: 89.34%;
+  height: min(58.33%, calc(100% - 29.67%));
+  overflow: hidden;
+}
+
+.logout {
+  position: absolute;
+  top: 84%;
+  left: 5.15%;
+  width: 89.34%;
+  height: 8.33%;
+  border: 0;
+  border-radius: 30px;
+  background-color: #c62828;
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 4.262cqw;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background-color: #a71f1f;
+}
+
+.dashboard,
+.fanControl,
+.sensorCalibration,
+.monitoring,
+.security,
+.adminManagement,
+.system {
+  position: absolute;
+  left: 0;
+  background-color: #d9d9d9;
+  width: 100%;
+  height: 14.286%;
+  border: 0;
+  padding: 0 8.348%;
+  color: #000;
+  font-family: Inter, sans-serif;
+  font-size: 4.262cqw;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dashboard.active,
+.fanControl.active,
+.sensorCalibration.active,
+.monitoring.active,
+.security.active,
+.adminManagement.active,
+.system.active {
+  background-color: #fff;
+}
+
+.dashboard { top: 0; }
+.fanControl { top: 14.286%; }
+.sensorCalibration { top: 28.572%; }
+.monitoring { top: 42.858%; }
+.security { top: 57.144%; }
+.adminManagement { top: 71.43%; }
+.system { top: 85.716%; }
+
+@media (max-width: 563px) {
+  .menuitems {
+    left: 5.15%;
+    width: 89.34%;
+  }
+
+  .aeroTree {
+    left: 10.3%;
+  }
+
+  .helloAdmin {
+    left: 10.3%;
+  }
+}
