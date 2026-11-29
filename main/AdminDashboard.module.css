@@ -200,3 +200,28 @@
   .deviceinfo2 { width: 100%; }
 
 }
+
+@media (orientation: portrait) {
+  .admindashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 8%;
+  }
+
+  .deviceinfo,
+  .deviceinfo2 {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+  }
+
+  .deviceinfo {
+    width: min(100%, 512px);
+  }
+
+  .deviceinfo2 {
+    width: min(100%, 534px);
+  }
+}

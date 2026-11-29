@@ -17,6 +17,8 @@
   right: 0;
   bottom: 0;
   left: var(--menu-width);
+  box-sizing: border-box;
+  transition: left 220ms ease, padding-left 220ms ease;
 }
 
 .menu {
@@ -26,6 +28,134 @@
   width: var(--menu-width);
   height: 100%;
   container-type: inline-size;
+  z-index: 20;
+  transition: transform 220ms ease;
+  box-shadow: 8px 0 24px rgb(13 59 44 / 10%);
+}
+
+.menuToggle {
+  position: absolute;
+  z-index: 40;
+  top: 16px;
+  left: calc(var(--menu-width) + 16px);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  appearance: none;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  cursor: pointer;
+  transition: left 220ms ease, background-color 160ms ease;
+}
+
+.menuToggle:hover {
+  background-color: transparent;
+}
+
+.menuToggle:focus-visible {
+  outline: none;
+}
+
+.menuToggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #0d3b2c;
+}
+
+.menuClosed .menu {
+  transform: translateX(-100%);
+  box-shadow: none;
+}
+
+.menuClosed .dashboardArea {
+  left: 0;
+  padding-left: 78px;
+}
+
+.menuClosed .menuToggle {
+  left: 16px;
+}
+
+.menuOpen .menuToggle {
+  top: 16px;
+  right: auto;
+  bottom: auto;
+  left: calc(var(--menu-width) - 62px);
+}
+
+.menuRail {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 78px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 0;
+  padding: 74px 8px 8px;
+  background-color: #5b8e5b;
+  overflow-y: auto;
+  transform: translateX(-80px);
+  transition: transform 220ms ease;
+}
+
+.menuClosed .menuRail {
+  transform: translateX(0);
+}
+
+.railButton {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  appearance: none;
+  border: none;
+  border-radius: 0;
+  padding: 8px;
+  background-color: transparent;
+  color: #0d3b2c;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.railButton:hover,
+.railActive {
+  background-color: transparent;
+  color: #0d3b2c;
+}
+
+.menuClosed .railButton:hover {
+  background-color: #78a878;
+}
+
+.railButton:focus-visible {
+  outline: 3px solid #cde5cf;
+  outline-offset: 1px;
+}
+
+.railButton .menuIcon {
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+.menuScrim {
+  display: none;
 }
 
 .footer {
@@ -99,6 +229,9 @@
 .system {
   position: absolute;
   left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10%;
   background-color: #d9d9d9;
   width: 100%;
   height: 14.286%;
@@ -122,6 +255,26 @@
   background-color: #fff;
 }
 
+.dashboard:hover,
+.fanControl:hover,
+.sensorCalibration:hover,
+.monitoring:hover,
+.security:hover,
+.adminManagement:hover,
+.system:hover {
+  background-color: #b8d5b8;
+}
+
+.menuIcon {
+  flex: 0 0 auto;
+  width: 7.2cqw;
+  height: 7.2cqw;
+  max-width: 40px;
+  max-height: 40px;
+  min-width: 24px;
+  min-height: 24px;
+}
+
 .dashboard { top: 0; }
 .fanControl { top: 14.286%; }
 .sensorCalibration { top: 28.572%; }
@@ -130,7 +283,35 @@
 .adminManagement { top: 71.43%; }
 .system { top: 85.716%; }
 
-@media (max-width: 563px) {
+@media (max-width: 760px) {
+  .menubody {
+    --menu-width: min(563px, 88vw);
+  }
+
+  .dashboardArea,
+  .menuClosed .dashboardArea {
+    left: 0;
+  }
+
+  .menu {
+    width: var(--menu-width);
+  }
+
+  .menuClosed .menuToggle {
+    left: 16px;
+  }
+
+  .menuScrim {
+    position: absolute;
+    z-index: 15;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: rgb(13 59 44 / 28%);
+  }
+
   .menuitems {
     left: 5.15%;
     width: 89.34%;
@@ -142,5 +323,32 @@
 
   .helloAdmin {
     left: 10.3%;
+  }
+}
+
+@media (orientation: portrait) {
+  .menubody {
+    --menu-width: min(420px, 72vw);
+  }
+
+  .dashboardArea,
+  .menuOpen .dashboardArea,
+  .menuClosed .dashboardArea {
+    left: 0;
+  }
+
+  .menu {
+    width: var(--menu-width);
+  }
+
+  .menuScrim {
+    position: absolute;
+    z-index: 15;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: rgb(13 59 44 / 28%);
   }
 }

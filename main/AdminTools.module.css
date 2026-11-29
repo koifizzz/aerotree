@@ -394,3 +394,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (orientation: portrait) {
+  .page {
+    padding: clamp(16px, 3vw, 32px);
+  }
+
+  .panelGrid,
+  .sensorGrid,
+  .historyMonths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
