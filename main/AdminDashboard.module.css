@@ -5,6 +5,10 @@
   min-height: 0;
   position: relative;
   background-color: #fff;
+  background-image: url('https://static.vecteezy.com/system/resources/previews/042/726/231/non_2x/nature-green-tree-plants-rectangle-frame-3d-rendering-file-free-png.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   overflow: auto;
   text-align: left;
   color: #fff;
@@ -14,8 +18,7 @@
 .deviceinfo,
 .deviceinfo2 {
   position: absolute;
-  top: 19.83%;
-  bottom: 18.25%;
+  top: 5.83%;
   width: 39.7%;
   border-radius: 20px;
   background-color: #fff;
@@ -25,28 +28,71 @@
 
 .deviceinfo {
   left: 7.36%;
+  width: min(42%, 580px);
+  max-width: 580px;
+  aspect-ratio: 512 / 743;
 }
 
 .deviceinfo2 {
   left: 52.94%;
+  max-width: 534px;
+  aspect-ratio: 534 / 554;
 }
 
-.footer {
+.footer,
+.footer2 {
   position: absolute;
   inset: 0;
   border-radius: 20px;
   background-color: #5b8e5b;
 }
 
+.footer {
+  width: 104.3%;
+}
+
 .deviceModel,
 .serialNumber,
 .macAddress,
 .softwareVersion,
-.manufacturer {
+.manufacturer,
+.systemUptime,
+.overallTemperature,
+.fanSpeed,
+.currentStatus {
   position: absolute;
   left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   width: 100%;
   height: 13.46%;
+  padding: 0 5%;
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.rowLabel {
+  min-width: 0;
+  font-size: clamp(10px, 3.5cqw, 18px);
+}
+
+.rowValue {
+  flex: 0 0 auto;
+  font-size: clamp(9px, 3.1cqw, 16px);
+  text-align: right;
+}
+
+.deviceinfo .deviceModel,
+.deviceinfo .serialNumber,
+.deviceinfo .macAddress,
+.deviceinfo .softwareVersion,
+.deviceinfo .manufacturer {
+  width: 104.3%;
+  padding-right: 9.12%;
 }
 
 .deviceModel {
@@ -74,6 +120,33 @@
   background-color: #6b9f6b;
 }
 
+.systemUptime,
+.overallTemperature,
+.fanSpeed,
+.currentStatus {
+  height: 18.05%;
+}
+
+.systemUptime {
+  top: 29.42%;
+  background-color: #6b9f6b;
+}
+
+.overallTemperature {
+  top: 47.47%;
+  background-color: #5b8e5b;
+}
+
+.fanSpeed {
+  top: 65.52%;
+  background-color: #6b9f6b;
+}
+
+.currentStatus {
+  top: 83.57%;
+  background-color: #5b8e5b;
+}
+
 .deviceInformation,
 .deviceStatus {
   position: absolute;
@@ -83,12 +156,25 @@
 }
 
 .deviceInformation {
-  left: 15.17%;
+  left: 15.82%;
+  font-size: clamp(12px, 7.8125cqw, 40px);
+}
+
+.deviceinfo .rowLabel {
+  font-size: clamp(10px, 3.8cqw, 20px);
+}
+
+.deviceinfo .rowValue {
+  font-size: clamp(9px, 3.4cqw, 18px);
+}
+
+.deviceinfo .deviceInformation {
+  font-size: clamp(12px, 8.2cqw, 44px);
 }
 
 .deviceStatus {
-  left: 24.5%;
-  top: 9.02%;
+  left: 24.53%;
+  top: 12.1%;
 }
 
 @media (max-width: 700px) {
@@ -104,8 +190,13 @@
   .deviceinfo2 {
     position: relative;
     inset: auto;
-    flex: 0 0 min(61.92svh, 743px);
-    width: 100%;
-    max-width: 534px;
+    flex: 0 0 auto;
   }
+
+  .deviceinfo {
+    width: 95.88%;
+  }
+
+  .deviceinfo2 { width: 100%; }
+
 }

@@ -1,0 +1,396 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(24px, 4vw, 48px);
+  background-color: #f4f7f5;
+  color: #0d3b2c;
+  font-family: Inter, sans-serif;
+}
+
+.pageHost,
+.pageSlot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.pageHeader {
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.15;
+}
+
+.pageHeader p {
+  margin: 10px 0 0;
+  color: #52645c;
+  font-size: clamp(14px, 1.3vw, 17px);
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.sensorGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.historyMonths {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+}
+
+.monthSection {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+
+.monthTitle {
+  margin: 0;
+  color: #0d3b2c;
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+.monthNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.monthNavigationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.monthPrompt {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #52645c;
+  font-size: 15px;
+}
+
+.sensorHistoryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 1.8vw, 20px);
+}
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 10px 24px rgb(13 59 44 / 12%);
+}
+
+.panelTitle {
+  margin: 0;
+  padding: 18px 22px;
+  background-color: #5b8e5b;
+  color: #fff;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 600;
+}
+
+.panelBody {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #e4ebe6;
+  color: #344b3f;
+}
+
+.statRow strong {
+  color: #0d3b2c;
+  text-align: right;
+}
+
+.featureDescriptionLabel {
+  margin: 0;
+  color: #77827c;
+  font-size: 11px;
+}
+
+.readingDescription {
+  margin: 0;
+  color: #344b3f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.chartSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: #344b3f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.historyChart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.historyGridLine {
+  stroke: #dce5df;
+  stroke-width: 1;
+}
+
+.historyLine {
+  fill: none;
+  stroke: #2d7a45;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.historyAxis {
+  fill: #52645c;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primaryButton,
+.selectedButton,
+.secondaryButton {
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 16px;
+  font: 600 14px Inter, sans-serif;
+  cursor: pointer;
+}
+
+.primaryButton,
+.selectedButton {
+  background-color: #0d3b2c;
+  color: #fff;
+}
+
+.primaryButton:hover,
+.selectedButton:hover {
+  background-color: #245b42;
+}
+
+.secondaryButton {
+  background-color: #e8eee9;
+  color: #0d3b2c;
+}
+
+.secondaryButton:hover {
+  background-color: #d7e2da;
+}
+
+.fileButton {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #344b3f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cbd5d0;
+  border-radius: 10px;
+  padding: 0 12px;
+  background-color: #fff;
+  color: #1b2f24;
+  font: 15px Inter, sans-serif;
+}
+
+.input:focus-visible,
+.range:focus-visible,
+.monthNavigationButton:focus-visible,
+.primaryButton:focus-visible,
+.selectedButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 3px solid #77a977;
+  outline-offset: 2px;
+}
+
+.range {
+  width: 100%;
+  accent-color: #5b8e5b;
+}
+
+.range:disabled {
+  opacity: 0.55;
+}
+
+.advancedPanel {
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid #e4ebe6;
+  padding-top: 18px;
+}
+
+.advancedPanel h3 {
+  margin: 0;
+  color: #0d3b2c;
+  font-size: 17px;
+}
+
+.curveChart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chartGrid {
+  stroke: #dce5df;
+  stroke-width: 1;
+}
+
+.chartLabel,
+.chartAxis {
+  fill: #52645c;
+  font-family: Inter, sans-serif;
+}
+
+.chartLabel {
+  font-size: 12px;
+}
+
+.chartAxis {
+  font-size: 13px;
+}
+
+.chartCurve {
+  fill: none;
+  stroke: #2d7a45;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chartPoint {
+  fill: #fff;
+  stroke: #2d7a45;
+  stroke-width: 3;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.chartPoint:focus-visible {
+  stroke: #0d3b2c;
+  stroke-width: 4;
+}
+
+.chartPointValue {
+  fill: #0d3b2c;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.helpText,
+.notice,
+.error {
+  margin: 0;
+  color: #52645c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.notice {
+  border-radius: 10px;
+  padding: 12px 14px;
+  background-color: #edf4ee;
+  color: #245b42;
+}
+
+.error {
+  color: #a71f1f;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.statusGood {
+  color: #24643d !important;
+}
+
+.statusWarning {
+  color: #a34a15 !important;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #344b3f;
+  font-size: 14px;
+}
+
+.checkRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: #5b8e5b;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 22px 16px;
+  }
+
+  .panelGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

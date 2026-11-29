@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AdminDashboard from './AdminDashboard.jsx';
+import AdminTools from './AdminTools.jsx';
 import styles from './Menubody.module.css';
 
 const Menubody = () => {
@@ -18,11 +19,13 @@ const Menubody = () => {
   return (
     <div className={styles.menubody}>
       <main className={styles.dashboardArea}>
-        {activeItem === 'dashboard' && <AdminDashboard />}
+        {activeItem === 'dashboard'
+          ? <AdminDashboard />
+          : <AdminTools page={activeItem} />}
       </main>
       <div className={styles.menu}>
         <div className={styles.footer} />
-        <div className={styles.aeroTree}>Aero Tree</div>
+        <div className={styles.aeroTree}>Aero Tree®</div>
         <i className={styles.helloAdmin}>Hello Admin</i>
         <div className={styles.menuitems}>
           {menuItems.map(([className, label]) => (
