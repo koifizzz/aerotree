@@ -36,7 +36,7 @@
 .deviceinfo2 {
   left: 52.94%;
   max-width: 534px;
-  aspect-ratio: 534 / 554;
+  aspect-ratio: 534 / 743;
 }
 
 .footer,
@@ -59,7 +59,13 @@
 .systemUptime,
 .overallTemperature,
 .fanSpeed,
-.currentStatus {
+.currentStatus,
+.batteryStatus,
+.batteryHealth,
+.solarVoltage,
+.solarWattage,
+.acVoltage,
+.acWattage {
   position: absolute;
   left: 0;
   display: flex;
@@ -123,27 +129,79 @@
 .systemUptime,
 .overallTemperature,
 .fanSpeed,
-.currentStatus {
-  height: 18.05%;
+.currentStatus,
+.batteryStatus,
+.batteryHealth,
+.solarVoltage,
+.solarWattage,
+.acVoltage,
+.acWattage {
+  height: 6.7%;
 }
 
 .systemUptime {
-  top: 29.42%;
+  top: 24%;
   background-color: #6b9f6b;
 }
 
 .overallTemperature {
-  top: 47.47%;
+  top: 31.2%;
   background-color: #5b8e5b;
 }
 
 .fanSpeed {
-  top: 65.52%;
+  top: 38.4%;
   background-color: #6b9f6b;
 }
 
 .currentStatus {
-  top: 83.57%;
+  top: 45.6%;
+  background-color: #5b8e5b;
+}
+
+.batteryStatus {
+  top: 52.8%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  background-color: #6b9f6b;
+}
+
+.batteryDetails {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.batteryProgress {
+  width: 100%;
+  height: 6px;
+  accent-color: #d6ed91;
+}
+
+.batteryHealth {
+  top: 60%;
+  background-color: #5b8e5b;
+}
+
+.solarVoltage {
+  top: 67.2%;
+  background-color: #6b9f6b;
+}
+
+.solarWattage {
+  top: 74.4%;
+  background-color: #5b8e5b;
+}
+
+.acVoltage {
+  top: 81.6%;
+  background-color: #6b9f6b;
+}
+
+.acWattage {
+  top: 88.8%;
   background-color: #5b8e5b;
 }
 

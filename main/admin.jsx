@@ -12,7 +12,7 @@ export const AdminLogin = () => {
   const handleLogin = (event) => {
     event.preventDefault();
     if (hasCredentials) {
-      window.location.assign('/admin-dashboard');
+      window.location.assign('/admin-dashboard.html');
     }
   };
 

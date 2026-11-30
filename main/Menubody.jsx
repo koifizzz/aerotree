@@ -145,7 +145,7 @@ const Menubody = () => {
         <button
           type="button"
           className={styles.logout}
-          onClick={() => window.location.assign('/')}
+          onClick={() => window.location.assign('/admin-login.html')}
         >
           Log Out
         </button>

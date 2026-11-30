@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import styles from './AdminDashboard.module.css';
 
 const INITIAL_UPTIME_SECONDS = 12 * 24 * 60 * 60;
+const BATTERY_PERCENTAGE = 85;
+const BATTERY_HEALTH_PERCENTAGE = 98;
+const SOLAR_PANEL_VOLTAGE = 18.6;
+const SOLAR_PANEL_WATTAGE = 145;
+const AC_VOLTAGE = 230;
+const AC_WATTAGE = 80;
 
 const formatUptime = (totalSeconds) => {
   const days = Math.floor(totalSeconds / 86400);
@@ -80,6 +86,38 @@ const AdminDashboard = () => {
         <div className={`${styles.currentStatus} dashboardShadowRow`}>
           <span className={styles.rowLabel}>Current Status</span>
           <span className={styles.rowValue}>Operational</span>
+        </div>
+        <div className={`${styles.batteryStatus} dashboardShadowRow`}>
+          <div className={styles.batteryDetails}>
+            <span className={styles.rowLabel}>Battery Level</span>
+            <span className={styles.rowValue}>{BATTERY_PERCENTAGE}%</span>
+          </div>
+          <progress
+            className={styles.batteryProgress}
+            max="100"
+            value={BATTERY_PERCENTAGE}
+            aria-label={`Battery level ${BATTERY_PERCENTAGE}%`}
+          />
+        </div>
+        <div className={`${styles.batteryHealth} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>Battery Health</span>
+          <span className={styles.rowValue}>{BATTERY_HEALTH_PERCENTAGE}%</span>
+        </div>
+        <div className={`${styles.solarVoltage} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>Solar Panel Voltage</span>
+          <span className={styles.rowValue}>{SOLAR_PANEL_VOLTAGE} V</span>
+        </div>
+        <div className={`${styles.solarWattage} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>Solar Panel Wattage</span>
+          <span className={styles.rowValue}>{SOLAR_PANEL_WATTAGE} W</span>
+        </div>
+        <div className={`${styles.acVoltage} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>AC Voltage</span>
+          <span className={styles.rowValue}>{AC_VOLTAGE} V</span>
+        </div>
+        <div className={`${styles.acWattage} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>AC Wattage</span>
+          <span className={styles.rowValue}>{AC_WATTAGE} W</span>
         </div>
         <b className={`${styles.deviceStatus} dashboardShadowText`}>Device Status</b>
       </div>

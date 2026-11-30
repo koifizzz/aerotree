@@ -6,7 +6,7 @@ import './admindesign.css';
 import './global.css';
 
 const App = () =>
-  window.location.pathname === '/admin-dashboard' ? <Menubody /> : <AdminLogin />;
+  window.location.pathname === '/admin-dashboard.html' ? <Menubody /> : <AdminLogin />;
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

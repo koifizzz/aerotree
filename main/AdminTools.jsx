@@ -80,6 +80,17 @@ const MONITORED_SENSORS = [
     decimals: 1,
     seed: 4.9,
   },
+  {
+    key: 'co2',
+    title: 'CO₂ Display',
+    unit: 'ppm',
+    readingMin: 400,
+    readingMax: 1000,
+    chartMin: 350,
+    chartMax: 1200,
+    decimals: 0,
+    seed: 5.7,
+  },
 ];
 const HISTORY_MONTHS = [
   { id: 'sensor-history-october-2026', name: 'October', days: 31, seed: 0.45 },
@@ -264,7 +275,7 @@ const ToolPage = ({ title, description, gridClassName = '', children }) => (
   <section className={styles.page}>
     <header className={styles.pageHeader}>
       <h1>{title}</h1>
-      <p>{description}</p>
+      {description && <p>{description}</p>}
     </header>
     <div className={`${styles.panelGrid} ${gridClassName}`}>{children}</div>
   </section>
@@ -533,12 +544,9 @@ const SensorHistoryChart = ({ sensor, month }) => {
   ));
   const minReading = Math.min(...readings);
   const maxReading = Math.max(...readings);
-  const description = `Minor feature for Web App - Monitoring & Management — shows daily ${sensor.title.replace(' Display', '').toLowerCase()} readings for ${month.name}.`;
 
   return (
     <Panel title={sensor.title}>
-      <p className={styles.featureDescriptionLabel}>Feature Description</p>
-      <p className={styles.readingDescription}>{description}</p>
       <div className={styles.chartSummary}>
         <span>Min: {minReading.toFixed(sensor.decimals)} {sensor.unit}</span>
         <span>Max: {maxReading.toFixed(sensor.decimals)} {sensor.unit}</span>
@@ -591,7 +599,6 @@ const Monitoring = () => {
   return (
     <ToolPage
       title="Monitoring"
-      description="Select a month to view its daily sample sensor readings."
       gridClassName={styles.historyMonths}
     >
       <nav className={styles.monthNavigation} aria-label="Sensor history months">
@@ -741,6 +748,7 @@ const AdminManagement = () => {
 const System = ({ config, onConfigChange, onConfigImport }) => {
   const [message, setMessage] = useState('System is ready.');
   const [error, setError] = useState('');
+  const fanSpeedPercentage = Math.round((config.fanControl.speedRpm / 1800) * 100);
 
   const exportConfig = () => {
     const blob = new Blob([JSON.stringify(config, null, 2)], {
@@ -806,6 +814,33 @@ const System = ({ config, onConfigChange, onConfigImport }) => {
       title="System"
       description="Manage system notifications and import or export the device configuration."
     >
+      <Panel title="System Status">
+        <p className={styles.helpText}>
+          Demo indicators only; live hardware telemetry is not connected.
+        </p>
+        <div className={styles.statRow}>
+          <span>Fan Speed</span>
+          <strong>{fanSpeedPercentage}%</strong>
+        </div>
+        <progress
+          className={styles.statusProgress}
+          max="100"
+          value={fanSpeedPercentage}
+          aria-label={`Fan speed setpoint ${fanSpeedPercentage}%`}
+        />
+        <div className={styles.statRow}>
+          <span>HEPA Filter</span>
+          <strong className={styles.statusGood}>Normal</strong>
+        </div>
+        <div className={styles.statRow}>
+          <span>Bioreactor</span>
+          <strong className={styles.statusGood}>Active</strong>
+        </div>
+        <div className={styles.statRow}>
+          <span>Cloud Network</span>
+          <strong>Online</strong>
+        </div>
+      </Panel>
       <Panel title="Device Configuration">
         <p className={styles.helpText}>
           Files include the fan profile, speed setpoint and manual curve, sensor calibration, and notifications.
