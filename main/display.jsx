@@ -5,6 +5,61 @@ import styles from './Display.module.css';
 
 const SLIDE_DURATION_MS = 8000;
 
+const BrandLogo = () => (
+  <svg className={styles.brandLogo} viewBox="0 0 120 140" role="img" aria-label="Aero Tree logo">
+    <defs>
+      <linearGradient id="silverFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#E2E8F0" />
+        <stop offset="45%" stopColor="#CBD5E1" />
+        <stop offset="75%" stopColor="#94A3B8" />
+        <stop offset="100%" stopColor="#E2E8F0" />
+      </linearGradient>
+      <linearGradient id="tealLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#10B981" />
+        <stop offset="100%" stopColor="#047857" />
+      </linearGradient>
+      <linearGradient id="limeLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#A3E635" />
+        <stop offset="100%" stopColor="#4D7C0F" />
+      </linearGradient>
+      <filter id="greenGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="3.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <path
+      d="M60 8 C96 34, 106 94, 60 132 C14 94, 24 34, 60 8 Z"
+      fill="none"
+      stroke="url(#silverFrame)"
+      strokeWidth="6.5"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M60 13 C92 37, 101 92, 60 127 C19 92, 28 37, 60 13 Z"
+      fill="none"
+      stroke="#64748B"
+      strokeWidth="1"
+      opacity="0.45"
+    />
+    <path d="M56 96 C32 90, 26 62, 34 42 C50 45, 57 62, 56 96 Z" fill="url(#tealLeaf)" />
+    <path d="M64 96 C90 88, 96 54, 86 33 C68 38, 62 58, 64 96 Z" fill="url(#limeLeaf)" />
+    <path d="M60 44 L60 112" stroke="#CBD5E1" strokeWidth="6.5" strokeLinecap="round" />
+    <path d="M60 72 L43 58" stroke="#E2E8F0" strokeWidth="5.5" strokeLinecap="round" />
+    <path d="M60 64 L79 49" stroke="#E2E8F0" strokeWidth="5.5" strokeLinecap="round" />
+    <path
+      d="M60 88 L60 112"
+      stroke="#22C55E"
+      strokeWidth="4.5"
+      strokeLinecap="round"
+      filter="url(#greenGlow)"
+      className={styles.stemGlow}
+    />
+  </svg>
+);
+
 const SLIDES = [
   {
     title: 'Weather',
@@ -98,7 +153,7 @@ const OutdoorDisplay = () => {
       <main className={styles.displayApp}>
         <header className={styles.header}>
           <div className={styles.brand}>
-            <span className={styles.brandMark} aria-hidden="true">A</span>
+            <BrandLogo />
             <span>AERO-TREE</span>
           </div>
           <span className={styles.location}>DAVAO CITY</span>
@@ -144,7 +199,6 @@ const OutdoorDisplay = () => {
         </footer>
       </main>
       <div className={styles.orientationNotice}>
-        <span className={styles.brandMark} aria-hidden="true">A</span>
         <p>Please rotate the display to portrait orientation.</p>
       </div>
     </>
