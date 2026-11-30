@@ -18,6 +18,9 @@ export const AdminLogin = () => {
 
   return (
     <main className="adminlogin">
+      <a className="backButton" href="/">
+        Back
+      </a>
       <section className="content">
         <i className="welcome">Welcome</i>
         <h1 className="aeroTreeAdmin">Aero Tree Admin Login</h1>

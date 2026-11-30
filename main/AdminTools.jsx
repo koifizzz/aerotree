@@ -748,7 +748,6 @@ const AdminManagement = () => {
 const System = ({ config, onConfigChange, onConfigImport }) => {
   const [message, setMessage] = useState('System is ready.');
   const [error, setError] = useState('');
-  const fanSpeedPercentage = Math.round((config.fanControl.speedRpm / 1800) * 100);
 
   const exportConfig = () => {
     const blob = new Blob([JSON.stringify(config, null, 2)], {
@@ -814,33 +813,6 @@ const System = ({ config, onConfigChange, onConfigImport }) => {
       title="System"
       description="Manage system notifications and import or export the device configuration."
     >
-      <Panel title="System Status">
-        <p className={styles.helpText}>
-          Demo indicators only; live hardware telemetry is not connected.
-        </p>
-        <div className={styles.statRow}>
-          <span>Fan Speed</span>
-          <strong>{fanSpeedPercentage}%</strong>
-        </div>
-        <progress
-          className={styles.statusProgress}
-          max="100"
-          value={fanSpeedPercentage}
-          aria-label={`Fan speed setpoint ${fanSpeedPercentage}%`}
-        />
-        <div className={styles.statRow}>
-          <span>HEPA Filter</span>
-          <strong className={styles.statusGood}>Normal</strong>
-        </div>
-        <div className={styles.statRow}>
-          <span>Bioreactor</span>
-          <strong className={styles.statusGood}>Active</strong>
-        </div>
-        <div className={styles.statRow}>
-          <span>Cloud Network</span>
-          <strong>Online</strong>
-        </div>
-      </Panel>
       <Panel title="Device Configuration">
         <p className={styles.helpText}>
           Files include the fan profile, speed setpoint and manual curve, sensor calibration, and notifications.

@@ -27,6 +27,7 @@ const AdminDashboard = () => {
   const [uptimeSeconds, setUptimeSeconds] = useState(INITIAL_UPTIME_SECONDS);
   const [temperature, setTemperature] = useState(randomTemperature);
   const [fanSpeed, setFanSpeed] = useState(1200);
+  const fanSpeedPercentage = Math.round((fanSpeed / 1800) * 100);
 
   useEffect(() => {
     const uptimeTimer = setInterval(() => {
@@ -81,7 +82,9 @@ const AdminDashboard = () => {
         </div>
         <div className={`${styles.fanSpeed} dashboardShadowRow`}>
           <span className={styles.rowLabel}>Fan Speed</span>
-          <span className={styles.rowValue}>{fanSpeed.toLocaleString()} RPM</span>
+          <span className={styles.rowValue}>
+            {fanSpeed.toLocaleString()} RPM ({fanSpeedPercentage}%)
+          </span>
         </div>
         <div className={`${styles.currentStatus} dashboardShadowRow`}>
           <span className={styles.rowLabel}>Current Status</span>
@@ -118,6 +121,18 @@ const AdminDashboard = () => {
         <div className={`${styles.acWattage} dashboardShadowRow`}>
           <span className={styles.rowLabel}>AC Wattage</span>
           <span className={styles.rowValue}>{AC_WATTAGE} W</span>
+        </div>
+        <div className={`${styles.hepaFilter} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>HEPA Filter</span>
+          <span className={styles.rowValue}>Normal</span>
+        </div>
+        <div className={`${styles.bioreactor} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>Bioreactor</span>
+          <span className={styles.rowValue}>Active</span>
+        </div>
+        <div className={`${styles.cloudNetwork} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>Cloud Network</span>
+          <span className={styles.rowValue}>Online</span>
         </div>
         <b className={`${styles.deviceStatus} dashboardShadowText`}>Device Status</b>
       </div>

@@ -49,12 +49,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
 }
 
-.statusProgress {
-  width: 100%;
-  height: 12px;
-  accent-color: #5b8e5b;
-}
-
 .monthSection {
   display: grid;
   align-content: start;
@@ -344,10 +338,6 @@
 .form {
   display: grid;
   gap: 12px;
-}
-
-.statusGood {
-  color: #24643d !important;
 }
 
 .statusWarning {
