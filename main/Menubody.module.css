@@ -200,20 +200,40 @@
   overflow: hidden;
 }
 
+.debugDisplay,
 .logout {
   position: absolute;
-  top: 84%;
   left: 5.15%;
   width: 89.34%;
-  height: 8.33%;
   border: 0;
   border-radius: 30px;
-  background-color: #c62828;
   color: #fff;
   font-family: Inter, sans-serif;
   font-size: 4.262cqw;
   font-weight: 600;
   cursor: pointer;
+}
+
+.debugDisplay {
+  top: 82%;
+  height: 7.5%;
+  background-color: #0d3b2c;
+}
+
+.debugDisplay:hover {
+  background-color: #245b42;
+}
+
+.debugDisplay:focus-visible,
+.logout:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.logout {
+  top: 91%;
+  height: 7%;
+  background-color: #c62828;
 }
 
 .logout:hover {

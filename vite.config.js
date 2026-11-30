@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'admin-login.html', 'admin-dashboard.html'],
+      input: ['index.html', 'admin-login.html', 'admin-dashboard.html', 'display.html'],
     },
   },
 });

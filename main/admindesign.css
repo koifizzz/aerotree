@@ -250,32 +250,69 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (orientation: portrait) {
   .adminlogin {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
     align-content: start;
-    gap: 32px;
-    padding: 36px 24px 120px;
+    align-items: start;
+    gap: clamp(16px, 2.4vh, 24px);
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 24px clamp(96px, 14vh, 132px);
+    background: linear-gradient(
+      to bottom,
+      #fff 0,
+      #fff calc(100% - clamp(72px, 12vh, 110px)),
+      #0d3b2c calc(100% - clamp(72px, 12vh, 110px)),
+      #0d3b2c 100%
+    );
+  }
+
+  .backButton {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
   }
 
   .content {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 2;
     max-width: 520px;
   }
 
   .aeroLogo {
-    width: clamp(180px, 55vw, 280px);
+    width: 100%;
   }
 
   .logoButton {
     grid-column: 1;
-    grid-row: 2;
-    width: clamp(180px, 55vw, 280px);
+    grid-row: 3;
+    z-index: 1;
+    width: clamp(112px, 30vw, 160px);
   }
 
   .loginFields {
-    margin-top: 40px;
+    margin-top: clamp(20px, 4vh, 32px);
+  }
+
+  .username,
+  .password,
+  .loginButton {
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .loginFields {
+    gap: 12px;
+  }
+
+  .footer {
+    display: none;
   }
 }
 

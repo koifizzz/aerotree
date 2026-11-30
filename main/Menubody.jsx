@@ -144,6 +144,13 @@ const Menubody = () => {
         </div>
         <button
           type="button"
+          className={styles.debugDisplay}
+          onClick={() => window.location.assign('/display.html')}
+        >
+          Debug Display
+        </button>
+        <button
+          type="button"
           className={styles.logout}
           onClick={() => window.location.assign('/admin-login.html')}
         >
