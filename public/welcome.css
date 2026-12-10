@@ -1,0 +1,86 @@
+html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F3F7F5;
+      color: #0F2922;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Crisp glassmorphic daylight cards */
+    .eco-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(15, 41, 34, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(15, 41, 34, 0.07), 0 2px 6px -1px rgba(15, 41, 34, 0.03);
+    }
+    .eco-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .eco-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -12px rgba(5, 150, 105, 0.14);
+      border-color: rgba(5, 150, 105, 0.25);
+    }
+
+    /* 3D Canvas Container */
+    #canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e7f2ed 58%, #d7e7e0 100%);
+      touch-action: none;
+    }
+    @media (min-width: 1024px) {
+      #canvas-wrapper {
+        height: 610px;
+      }
+    }
+    #aero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #aero-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Custom subtle animations */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .stem-glow {
+      animation: pulseGlow 2.8s infinite ease-in-out;
+    }
+
+    /* Hide scrollbar for horizontal pill bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 3D Projected Hotspot Markers */
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .hotspot-pin:hover {
+      transform: translate(-50%, -50%) scale(1.15);
+      z-index: 25;
+    }
+#lcd-fan-bar {
+  width: 65%;
+}

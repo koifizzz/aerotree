@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import aeroLogo from './aero-logo.svg';
 
-
+// Demo login screen: it checks for non-empty fields but does not authenticate with a server.
 export const AdminLogin = () => {
   const [burstKey, setBurstKey] = useState(0);
   const [burstActive, setBurstActive] = useState(false);
@@ -12,6 +12,7 @@ export const AdminLogin = () => {
   const handleLogin = (event) => {
     event.preventDefault();
     if (hasCredentials) {
+      // This is navigation only; production login should verify credentials through a backend.
       window.location.assign('/admin-dashboard.html');
     }
   };

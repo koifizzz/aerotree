@@ -9,6 +9,7 @@ const SOLAR_PANEL_WATTAGE = 145;
 const AC_VOLTAGE = 230;
 const AC_WATTAGE = 80;
 
+// Converts the running time counter into a readable days-and-clock format.
 const formatUptime = (totalSeconds) => {
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
@@ -23,6 +24,7 @@ const formatUptime = (totalSeconds) => {
 const randomTemperature = () => Number((37 + Math.random() * 8).toFixed(1));
 const randomFanSpeed = () => Math.floor(800 + Math.random() * 1001);
 
+// Dashboard readings are demo values; replace these state updates with backend data for real devices.
 const AdminDashboard = () => {
   const [uptimeSeconds, setUptimeSeconds] = useState(INITIAL_UPTIME_SECONDS);
   const [temperature, setTemperature] = useState(randomTemperature);

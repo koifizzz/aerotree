@@ -18,6 +18,7 @@ const DEFAULT_FAN_CURVE = [
   { temperatureC: 50, speedRpm: 1550 },
   { temperatureC: 60, speedRpm: 1800 },
 ];
+// Shared demo configuration used by the admin tools; it is not persisted to a device or server.
 const DEFAULT_DEVICE_CONFIG = {
   schemaVersion: 5,
   fanControl: {
@@ -35,6 +36,7 @@ const DEFAULT_DEVICE_CONFIG = {
     notificationsEnabled: true,
   },
 };
+// Synthetic sensor ranges and history metadata used to render the monitoring charts.
 const MONITORED_SENSORS = [
   {
     key: 'temperature',
@@ -195,6 +197,7 @@ const isValidDeviceConfig = (value) => (
   && typeof value.system.notificationsEnabled === 'boolean'
 );
 
+// Accepts current and older exported schemas, converting supported legacy configs to schema version 5.
 const normalizeDeviceConfig = (value) => {
   if (isValidDeviceConfig(value)) {
     return value;
@@ -288,6 +291,7 @@ const Panel = ({ title, children }) => (
   </section>
 );
 
+// Fan profile choices and curve edits update the shared in-memory configuration.
 const FanControl = ({ config, onConfigChange }) => {
   const { profile, speedRpm, curve } = config.fanControl;
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -484,6 +488,7 @@ const SensorCalibration = ({ config, onConfigChange }) => {
 
   const runCalibration = (sensor) => {
     const offset = draftOffsets[sensor.key];
+    // This updates demo UI state only; no physical sensor receives the offset.
     onConfigChange('sensorCalibration', { [sensor.key]: offset });
     setResults((current) => ({
       ...current,
@@ -528,6 +533,7 @@ const SensorCalibration = ({ config, onConfigChange }) => {
   );
 };
 
+// Builds deterministic sample values so the history charts look stable between renders.
 const SensorHistoryChart = ({ sensor, month }) => {
   const readings = createDailyReadings(sensor, month);
   const chartWidth = 636;
@@ -631,6 +637,7 @@ const Monitoring = () => {
   );
 };
 
+// Security and admin-management controls are frontend demos, not server-side protections or account changes.
 const Security = () => {
   const [antiDdosEnabled, setAntiDdosEnabled] = useState(true);
   const [firewallLevel, setFirewallLevel] = useState('Medium');
@@ -879,6 +886,7 @@ const pages = {
 
 const AdminTools = ({ page }) => {
   const [config, setConfig] = useState(DEFAULT_DEVICE_CONFIG);
+  // All tool pages share one config object; updates remain in memory for this page session.
   const updateConfig = (section, changes) => {
     setConfig((currentConfig) => ({
       ...currentConfig,

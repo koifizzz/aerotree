@@ -5,6 +5,7 @@ import styles from './Display.module.css';
 
 const SLIDE_DURATION_MS = 8000;
 
+// Inline SVG keeps the display's logo self-contained and styleable with the page stylesheet.
 const BrandLogo = () => (
   <svg className={styles.brandLogo} viewBox="0 0 120 140" role="img" aria-label="Aero Tree logo">
     <defs>
@@ -60,6 +61,7 @@ const BrandLogo = () => (
   </svg>
 );
 
+// Display content is currently hardcoded demo data rather than live sensor or weather readings.
 const SLIDES = [
   {
     title: 'Weather',
@@ -140,6 +142,7 @@ const OutdoorDisplay = () => {
   const learnMoreUrl = new URL('/', window.location.href).toString();
   const activeSlide = SLIDES[activeIndex];
 
+  // Advance the slide automatically and clear the timer when this display unmounts.
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % SLIDES.length);

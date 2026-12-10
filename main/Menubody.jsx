@@ -63,6 +63,7 @@ const MenuIcon = ({ name }) => {
   );
 };
 
+// Owns the admin navigation and displays either the dashboard or the selected tool page.
 const Menubody = () => {
   const [activeItem, setActiveItem] = useState('dashboard');
   const [menuOpen, setMenuOpen] = useState(true);
@@ -115,6 +116,7 @@ const Menubody = () => {
         />
       )}
       <main className={styles.dashboardArea}>
+        {/* The tools component receives the selected page while the dashboard is the default view. */}
         {activeItem === 'dashboard'
           ? <AdminDashboard />
           : <AdminTools page={activeItem} />}
