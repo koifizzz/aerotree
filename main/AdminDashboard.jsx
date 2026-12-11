@@ -22,12 +22,14 @@ const formatUptime = (totalSeconds) => {
 };
 
 const randomTemperature = () => Number((37 + Math.random() * 8).toFixed(1));
+const randomMossMoisture = () => Number((55 + Math.random() * 25).toFixed(1));
 const randomFanSpeed = () => Math.floor(800 + Math.random() * 1001);
 
 // Dashboard readings are demo values; replace these state updates with backend data for real devices.
 const AdminDashboard = () => {
   const [uptimeSeconds, setUptimeSeconds] = useState(INITIAL_UPTIME_SECONDS);
   const [temperature, setTemperature] = useState(randomTemperature);
+  const [mossMoisture, setMossMoisture] = useState(randomMossMoisture);
   const [fanSpeed, setFanSpeed] = useState(1200);
   const fanSpeedPercentage = Math.round((fanSpeed / 1800) * 100);
 
@@ -37,6 +39,7 @@ const AdminDashboard = () => {
     }, 1000);
     const temperatureTimer = setInterval(() => {
       setTemperature(randomTemperature());
+      setMossMoisture(randomMossMoisture());
       setFanSpeed(randomFanSpeed());
     }, 5000);
 
@@ -131,6 +134,10 @@ const AdminDashboard = () => {
         <div className={`${styles.bioreactor} dashboardShadowRow`}>
           <span className={styles.rowLabel}>Bioreactor</span>
           <span className={styles.rowValue}>Active</span>
+        </div>
+        <div className={`${styles.mossMoisture} dashboardShadowRow`}>
+          <span className={styles.rowLabel}>Moss Moisture</span>
+          <span className={styles.rowValue}>{mossMoisture.toFixed(1)}%</span>
         </div>
         <div className={`${styles.cloudNetwork} dashboardShadowRow`}>
           <span className={styles.rowLabel}>Cloud Network</span>
