@@ -5,22 +5,23 @@ const MAX_CONFIG_FILE_SIZE = 1024 * 1024;
 const OPERATING_PROFILES = ['Quiet', 'Balanced', 'Performance'];
 const FAN_PROFILES = ['Manual', ...OPERATING_PROFILES];
 const LEGACY_V3_FAN_PROFILES = ['Automatic', ...FAN_PROFILES];
-const FAN_CURVE_TEMPERATURES = [20, 30, 40, 50, 60];
+const FAN_CURVE_CO2_LEVELS = [400, 600, 800, 1000, 1200];
+const LEGACY_FAN_CURVE_TEMPERATURES = [20, 30, 40, 50, 60];
 const PROFILE_SPEEDS = {
   Quiet: 900,
   Balanced: 1200,
   Performance: 1600,
 };
 const DEFAULT_FAN_CURVE = [
-  { temperatureC: 20, speedRpm: 800 },
-  { temperatureC: 30, speedRpm: 1000 },
-  { temperatureC: 40, speedRpm: 1250 },
-  { temperatureC: 50, speedRpm: 1550 },
-  { temperatureC: 60, speedRpm: 1800 },
+  { co2Ppm: 400, speedRpm: 800 },
+  { co2Ppm: 600, speedRpm: 1000 },
+  { co2Ppm: 800, speedRpm: 1250 },
+  { co2Ppm: 1000, speedRpm: 1550 },
+  { co2Ppm: 1200, speedRpm: 1800 },
 ];
 // Shared demo configuration used by the admin tools; it is not persisted to a device or server.
 const DEFAULT_DEVICE_CONFIG = {
-  schemaVersion: 5,
+  schemaVersion: 6,
   fanControl: {
     profile: 'Balanced',
     speedRpm: 1200,
@@ -119,7 +120,7 @@ const isRecord = (value) => (
   && !Array.isArray(value)
 );
 
-const isValidFanSettings = (value) => (
+const isValidFanSettingsWithCurve = (value, xAxisProperty, xAxisLevels) => (
   isRecord(value)
   && FAN_PROFILES.includes(value.profile)
   && Number.isInteger(value.speedRpm)
@@ -127,16 +128,24 @@ const isValidFanSettings = (value) => (
   && value.speedRpm <= 1800
   && (value.profile === 'Manual' || value.speedRpm === PROFILE_SPEEDS[value.profile])
   && Array.isArray(value.curve)
-  && value.curve.length === FAN_CURVE_TEMPERATURES.length
+  && value.curve.length === xAxisLevels.length
   && value.curve.every((point, index) => (
     isRecord(point)
-    && point.temperatureC === FAN_CURVE_TEMPERATURES[index]
+    && point[xAxisProperty] === xAxisLevels[index]
     && Number.isInteger(point.speedRpm)
     && point.speedRpm >= 800
     && point.speedRpm <= 1800
     && point.speedRpm % 50 === 0
     && (index === 0 || point.speedRpm >= value.curve[index - 1].speedRpm)
   ))
+);
+
+const isValidFanSettings = (value) => (
+  isValidFanSettingsWithCurve(value, 'co2Ppm', FAN_CURVE_CO2_LEVELS)
+);
+
+const isValidV5FanSettings = (value) => (
+  isValidFanSettingsWithCurve(value, 'temperatureC', LEGACY_FAN_CURVE_TEMPERATURES)
 );
 
 const isValidLegacyFanSettings = (value) => (
@@ -190,14 +199,22 @@ const normalizeLegacySensorCalibration = (value) => ({
 
 const isValidDeviceConfig = (value) => (
   isRecord(value)
-  && value.schemaVersion === 5
+  && value.schemaVersion === 6
   && isValidFanSettings(value.fanControl)
   && isValidSensorCalibration(value.sensorCalibration)
   && isRecord(value.system)
   && typeof value.system.notificationsEnabled === 'boolean'
 );
 
-// Accepts current and older exported schemas, converting supported legacy configs to schema version 5.
+const convertLegacyFanCurve = (fanControl) => ({
+  ...fanControl,
+  curve: fanControl.curve.map((point, index) => ({
+    co2Ppm: FAN_CURVE_CO2_LEVELS[index],
+    speedRpm: point.speedRpm,
+  })),
+});
+
+// Accepts current and older exported schemas, converting supported legacy configs to schema version 6.
 const normalizeDeviceConfig = (value) => {
   if (isValidDeviceConfig(value)) {
     return value;
@@ -205,15 +222,30 @@ const normalizeDeviceConfig = (value) => {
   if (
     isRecord(value)
     && value.schemaVersion === 4
-    && isValidFanSettings(value.fanControl)
+    && isValidV5FanSettings(value.fanControl)
     && isValidLegacySensorCalibration(value.sensorCalibration)
     && isRecord(value.system)
     && typeof value.system.notificationsEnabled === 'boolean'
   ) {
     return {
-      schemaVersion: 5,
-      fanControl: value.fanControl,
+      schemaVersion: 6,
+      fanControl: convertLegacyFanCurve(value.fanControl),
       sensorCalibration: normalizeLegacySensorCalibration(value.sensorCalibration),
+      system: value.system,
+    };
+  }
+  if (
+    isRecord(value)
+    && value.schemaVersion === 5
+    && isValidV5FanSettings(value.fanControl)
+    && isValidSensorCalibration(value.sensorCalibration)
+    && isRecord(value.system)
+    && typeof value.system.notificationsEnabled === 'boolean'
+  ) {
+    return {
+      schemaVersion: 6,
+      fanControl: convertLegacyFanCurve(value.fanControl),
+      sensorCalibration: value.sensorCalibration,
       system: value.system,
     };
   }
@@ -229,7 +261,7 @@ const normalizeDeviceConfig = (value) => {
       ? 'Balanced'
       : value.fanControl.profile;
     return {
-      schemaVersion: 5,
+      schemaVersion: 6,
       fanControl: {
         profile,
         speedRpm: profile === 'Manual'
@@ -259,7 +291,7 @@ const normalizeDeviceConfig = (value) => {
   if (!OPERATING_PROFILES.includes(legacyProfile)) return null;
 
   return {
-    schemaVersion: 5,
+    schemaVersion: 6,
     fanControl: {
       profile: value.fanControl.mode === 'manual' ? 'Manual' : legacyProfile,
       speedRpm: value.fanControl.mode === 'manual'
@@ -403,7 +435,7 @@ const FanControl = ({ config, onConfigChange }) => {
                   role="img"
                   aria-labelledby="fan-curve-title"
                 >
-                  <title id="fan-curve-title">Fan speed by temperature</title>
+                  <title id="fan-curve-title">Fan speed by CO₂ concentration</title>
                   <text className={styles.chartAxis} x="72" y="26">RPM</text>
                   {[800, 1000, 1200, 1400, 1600, 1800].map((rpm) => {
                     const y = 212 - ((rpm - 800) / 1000) * 164;
@@ -418,7 +450,7 @@ const FanControl = ({ config, onConfigChange }) => {
                   })}
                   <polyline className={styles.chartCurve} points={chartLine} />
                   {chartPoints.map(({ x, y }, index) => (
-                    <g key={curve[index].temperatureC}>
+                    <g key={curve[index].co2Ppm}>
                       <text className={styles.chartPointValue} x={x} y={y - 12} textAnchor="middle">
                         {curve[index].speedRpm}
                       </text>
@@ -429,7 +461,7 @@ const FanControl = ({ config, onConfigChange }) => {
                         r="8"
                         role="slider"
                         tabIndex="0"
-                        aria-label={`Fan speed at ${curve[index].temperatureC} degrees Celsius`}
+                        aria-label={`Fan speed at ${curve[index].co2Ppm} ppm CO₂`}
                         aria-valuemin={index === 0 ? 800 : curve[index - 1].speedRpm}
                         aria-valuemax={index === curve.length - 1 ? 1800 : curve[index + 1].speedRpm}
                         aria-valuenow={curve[index].speedRpm}
@@ -445,12 +477,12 @@ const FanControl = ({ config, onConfigChange }) => {
                         )}
                       />
                       <text className={styles.chartLabel} x={x} y="235" textAnchor="middle">
-                        {curve[index].temperatureC}°C
+                        {curve[index].co2Ppm}
                       </text>
                     </g>
                   ))}
                   <text className={styles.chartAxis} x="256" y="260" textAnchor="middle">
-                    Temperature
+                    CO₂ (ppm)
                   </text>
                 </svg>
               </section>
